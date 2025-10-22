@@ -1,0 +1,80 @@
+<div class="wrapper-crear">
+  <div class="form-container">
+    <h2 class="titulo">Crear Jugador</h2>
+
+    <form (ngSubmit)="crearJugador()" #jugadorForm="ngForm">
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label for="long_name" class="form-label">Nombre completo</label>
+          <input type="text" id="long_name" required [(ngModel)]="player.long_name" name="long_name" class="form-control" />
+        </div>
+
+        <div class="col-md-6">
+          <label for="nationality_name" class="form-label">Nacionalidad</label>
+          <input type="text" id="nationality_name" required [(ngModel)]="player.nationality_name" name="nationality_name" class="form-control" />
+        </div>
+
+        <div class="col-md-6">
+          <label for="club_name" class="form-label">Club</label>
+          <input type="text" id="club_name" required [(ngModel)]="player.club_name" name="club_name" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+          <label for="age" class="form-label">Edad</label>
+          <input type="number" id="age" required [(ngModel)]="player.age" name="age" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+          <label for="fifa_version" class="form-label">Versión FIFA</label>
+          <input type="number" id="fifa_version" required [(ngModel)]="player.fifa_version" name="fifa_version" class="form-control" />
+        </div>
+
+        <div class="col-md-6">
+          <label for="value_eur" class="form-label">Valor (€)</label>
+          <input type="number" id="value_eur" [(ngModel)]="player.value_eur" name="value_eur" class="form-control" />
+        </div>
+        <div class="col-md-12">
+          <label for="player_traits" class="form-label">Rasgos / habilidades especiales</label>
+          <textarea id="player_traits" class="form-control" rows="2" [(ngModel)]="player.player_traits" name="player_traits" placeholder="Ej: Líder, Tiro lejano, Regate técnico..."></textarea>
+        </div>
+
+        <div class="col-md-12 mt-3">
+          <h5 class="text-success mb-2">Stats</h5>
+          <div class="stats-section">
+            <div class="stat-card" *ngFor="let stat of stats">
+              <label [for]="stat">{{ stat | titlecase }}</label>
+              <input type="number" [id]="stat" min="0" max="99" [(ngModel)]="player[stat]" [name]="stat" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn-submit me-2">Crear jugador</button>
+        <button routerLink="/listado" type="button" class="btn-cancel">Cancelar</button>
+      </div>
+
+      <div *ngIf="loading" class="text-center mt-3 text-success">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2">Guardando jugador...</p>
+      </div>
+    </form>
+  </div>
+
+  <div class="preview-card">
+    <div class="jugador-section">
+      <div class="glow-ring">
+        <img
+            [src]="player.player_face_url || 'https://cdn-icons-png.flaticon.com/512/847/847969.png'" alt="Foto del jugador" class="player-face" />
+      </div>
+      <h3 class="player_name">{{ player.long_name || 'Nuevo jugador' }}</h3>
+      <p class="player-club">{{ player.club_name || 'Sin club' }} - {{ player.nationality_name || 'Nacionalidad' }}</p>
+      <div class="stats-preview">
+        <p *ngFor="let stat of stats">{{ stat | titlecase }}: <strong>{{ player[stat] || 0 }}</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,202 @@
+:host ::ng-deep .wrapper_listado {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #E7F6E7, #CFF5CF);
+    padding-top: 40px;
+    padding-bottom: 50px;
+}
+/* ---------- TITULO -----------*/
+:host ::ng-deep h2 {
+    color: #1B7A3E;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, .6);
+    margin-bottom: 25px;
+}
+/*----------- FILTROS -----------*/
+:host ::ng-deep .filters-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+:host ::ng-deep .filters-container:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+/*---------- INPUT Y SELECT -----------*/
+:host ::ng-deep .search-input,
+:host ::ng-deep .form-select {
+    color: black;
+    flex: 1;
+    min-width: 220px;
+    border-radius: 8px;
+    border: 2px solid #1B7A3E;
+    padding: 0.6rem 0.75rem;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+:host ::ng-deep .search-input:focus,
+:host ::ng-deep .form-select:focus {
+    outline: none;
+    border-color: #25A244;
+    box-shadow: 0 0 10px rgba(37, 162, 68, 0.4);
+}
+
+/*------- CONTENEDOR DE ACCIONES -----------*/
+:host ::ng-deep .actions-container {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+/*------------- BOTON XLSX ----------------*/
+:host ::ng-deep .btn-download {
+    background: linear-gradient(90deg, #166534, #25A244);
+    color: #FFFBE6;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+:host ::ng-deep .btn-download:hover {
+    background: linear-gradient(90deg, #25A244, #45C96B);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+    color: white;
+}
+:host ::ng-deep .btn-download i {
+    font-size: 1.2rem;
+}
+
+/* ---------------- BOTON CREAR JUGADOR -------------- */
+:host ::ng-deep .btn-create {
+    background-color: white;
+    color: #1B7A3E;
+    border: 2px solid #1B7A3E;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+:host ::ng-deep .btn-create:hover {
+    background: linear-gradient(90deg, #25A244, #45C96B);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+/*----------- TABLA ---------------*/
+:host ::ng-deep .wrapper_listado .table {
+    --bs-table-bg: #F6FFF6;
+    --bs-table-striped-bg: #E1F5E1;
+    --bs-table-striped-color: #0D3B1E;
+    --bs-table-hover-bg: #25A244;
+    --bs-table-hover-color: white;
+
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+:host ::ng-deep .wrapper_listado .table thead {
+  background: linear-gradient(90deg, #166534, #25A244);
+  color: #FFFBE6 !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+:host ::ng-deep .wrapper_listado .table tbody tr:nth-of-type(odd) td {
+    background-color: #E7F6E7;
+}
+:host ::ng-deep .wrapper_listado .table tbody tr:nth-of-type(even) td {
+    background-color: #CFF5CF;
+}
+:host ::ng-deep .wrapper_listado .table tbody tr:hover td {
+    background-color: #25A244 !important;
+    color: white !important;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/*----------- BOTONES -------------*/
+:host ::ng-deep .btn-edit {
+    background-color: #1B7A3E !important;
+    color: #fff !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+:host ::ng-deep .btn-edit:hover {
+  background-color: #25A244 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+:host ::ng-deep .btn-view {
+  background-color: white !important;
+  color: #1B7A3E !important;
+  border: 2px solid  #1B7A3E;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+:host ::ng-deep .btn-view:hover {
+  background-color: #25A244 !important;
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+:host ::ng-deep .btn-delete {
+  background-color: #B00020 !important;
+  color: white !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+:host ::ng-deep .btn-delete:hover {
+  background-color: white !important;
+  color: #B00020 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+/*      PAGINATION      */
+:host ::ng-deep .pagination {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+:host ::ng-deep .page-item .page-link {
+    color: #1B7A3E;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid #1B7A3E;
+    margin: 0 4px;
+    transition: all 0.3s ease;
+}
+:host ::ng-deep .page-item .page-link:hover{
+    background-color: #25A244;
+    color: white;
+    border-color: #25A244;
+}
+:host ::ng-deep .page-item.disabled .page-link {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+

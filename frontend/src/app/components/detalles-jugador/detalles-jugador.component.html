@@ -1,0 +1,51 @@
+<div class="wrapper-detalle">
+    <div class="container py-5">
+
+        <ng-container *ngIf="loading">
+            <div class="loading-container text-center">
+                <div class="spinner-border text-success" role="status"></div>
+                <p class="mt-3 text-success fw-semibold">Cargando información del jugador...</p>
+            </div>
+        </ng-container>
+
+        <div *ngIf="!loading && player" class="player-details-grid">
+
+            <!-- IZQUIERDA: INFO JUGADOR -->
+                <div class="player-left">
+                    <div class="jugador-section">
+                    <div class="glow-ring">
+                    <img *ngIf="player.player_face_url" [src]="player.player_face_url" alt="Foto jugador" class="player-face">
+                    </div>
+                    <h2 class="player_name">{{ player.long_name }}</h2>
+                    <p class="player-club">{{ player.club_name }}</p>
+
+                    <div class="stats-summary">
+                        <p><strong><u>Posición:</u></strong> {{ player.player_positions }}</p>
+                        <p><strong><u>Edad:</u></strong> {{ player.age }}</p>
+                        <p><strong><u>Valorizado:</u></strong> {{ player.value_eur }} </p>
+                        <p><strong><u>Overall:</u></strong> {{ player.overall }}
+                        <p><strong><u>Potencial:</u></strong> {{ player.potential }}</p>
+                    </div>
+                    </div>
+                <div class="traits-section" *ngIf="player.player_traits">
+                    <h4><u>Habilidades:</u></h4>
+                    <p>{{ player.player_traits }}</p>
+                </div>
+            </div>
+
+            <!-- DERECHA: RADAR -->
+            <div class="player-right">
+                <div class="chart-section">
+                    <h4>Estadísticas Técnicas</h4>
+                    <canvas #skillsChart class="radar-canvas"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <button class="btn-volver" routerLink="/listado">Volver al listado</button>
+        </div>
+
+    </div>
+</div>
